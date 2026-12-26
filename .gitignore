@@ -1,0 +1,8 @@
+# Build artifacts (CMake/Ninja), incl. sanitizer probe dirs (build-ubsan/)
+build*/
+
+# Runtime output directories (created at runtime, exe-relative — plan.md Storage)
+exports/
+presets/
+smoke_exports/
+selftest_u5/
