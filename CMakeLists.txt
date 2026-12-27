@@ -90,6 +90,9 @@ target_compile_definitions(luma PRIVATE LUMA_ASSETS_DIR="${LUMA_ASSETS_DIR}")
 # (headless-logic checks: layout math, randomize, presets, PNG export).
 # Kept out of tests/CMakeLists.txt on purpose: T006 formalizes the unit-test
 # target; this one stays separate.
+# Guard: tests/ has not been committed yet, so smoke_main.cpp is missing in a
+# fresh checkout; skip the smoke target until the tests/ directory lands.
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/smoke_main.cpp")
 add_executable(luma_smoke
     tests/smoke_main.cpp
     src/app/mode_factory.cpp
@@ -102,6 +105,7 @@ target_include_directories(luma_smoke PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/inclu
 target_link_libraries(luma_smoke PRIVATE raylib nlohmann_json::nlohmann_json)
 target_compile_options(luma_smoke PRIVATE -Wall -Wextra)
 target_compile_definitions(luma_smoke PRIVATE LUMA_ASSETS_DIR="${LUMA_ASSETS_DIR}")
+endif()
 
 # Zero-dependency test binary hook (T006): tests/CMakeLists.txt lands with the
 # assertion-macro runner; this hook picks it up automatically once it exists.
