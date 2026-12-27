@@ -6,3 +6,6 @@ exports/
 presets/
 smoke_exports/
 selftest_u5/
+
+# Agent scratch / work area (not tracked)
+results/
