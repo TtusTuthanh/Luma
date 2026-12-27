@@ -3,9 +3,7 @@
 #include <cmath>
 #include <string>
 
-#ifndef LUMA_ASSETS_DIR
-#define LUMA_ASSETS_DIR "assets"
-#endif
+#include "app/asset_check.h"
 
 namespace luma::simulation {
 
@@ -14,7 +12,7 @@ void Aurora::init() {
     load_error_.clear();
     // Default raylib vertex shader (binding-safe for the 2D batch); custom
     // fragment only.
-    const std::string frag = std::string(LUMA_ASSETS_DIR) + "/shaders/aurora.frag";
+    const std::string frag = (app::assets::root() / "shaders/aurora.frag").string();
     if (!shader_.load("", frag)) {
         // U8 F-1: surface to the user (app pushes a toast); keep bg-only fallback.
         load_error_ = "Aurora shader failed to load - showing background only";

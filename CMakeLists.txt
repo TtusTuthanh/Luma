@@ -41,9 +41,8 @@ FetchContent_Declare(
 set(JSON_BuildTests OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(nlohmann_json)
 
-# Assets ship with the repo; pin the source-tree path so binaries run from any
-# working directory (smoke harness included).
-set(LUMA_ASSETS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/assets")
+# Assets resolve at runtime next to the executable (an assets/ folder beside
+# luma.exe; see include/app/asset_check.h) — no build-time path is baked in.
 
 # Simulation + shader helper sources shared by the app and the smoke harness.
 set(LUMA_ENGINE_SOURCES
@@ -84,7 +83,6 @@ add_executable(luma
 target_include_directories(luma PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_link_libraries(luma PRIVATE raylib nlohmann_json::nlohmann_json)
 target_compile_options(luma PRIVATE -Wall -Wextra)
-target_compile_definitions(luma PRIVATE LUMA_ASSETS_DIR="${LUMA_ASSETS_DIR}")
 
 # Non-visual per-mode verification harness (U4) + U5 --selftest mode
 # (headless-logic checks: layout math, randomize, presets, PNG export).
@@ -104,7 +102,6 @@ add_executable(luma_smoke
 target_include_directories(luma_smoke PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_link_libraries(luma_smoke PRIVATE raylib nlohmann_json::nlohmann_json)
 target_compile_options(luma_smoke PRIVATE -Wall -Wextra)
-target_compile_definitions(luma_smoke PRIVATE LUMA_ASSETS_DIR="${LUMA_ASSETS_DIR}")
 endif()
 
 # Zero-dependency test binary hook (T006): tests/CMakeLists.txt lands with the

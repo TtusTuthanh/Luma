@@ -2,14 +2,10 @@
 
 #include <filesystem>
 
-#ifndef LUMA_ASSETS_DIR
-#define LUMA_ASSETS_DIR "assets"
-#endif
-
 namespace luma::app::assets {
 
 std::string path_of(const char* rel_path) {
-    return (std::filesystem::path(LUMA_ASSETS_DIR) / rel_path).string();
+    return (root() / rel_path).string();
 }
 
 bool check_required_assets(std::string& first_missing) {

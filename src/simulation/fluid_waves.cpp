@@ -3,11 +3,7 @@
 #include <cmath>
 #include <string>
 
-// Assets ship with the repo; the CMake define pins the source-tree path so
-// the app runs from any working directory. Fallback keeps stray builds alive.
-#ifndef LUMA_ASSETS_DIR
-#define LUMA_ASSETS_DIR "assets"
-#endif
+#include "app/asset_check.h"
 
 namespace luma::simulation {
 
@@ -16,7 +12,7 @@ void FluidWaves::init() {
     load_error_.clear();
     // Default raylib vertex shader (binding-safe for the 2D batch); custom
     // fragment only.
-    const std::string frag = std::string(LUMA_ASSETS_DIR) + "/shaders/waves.frag";
+    const std::string frag = (app::assets::root() / "shaders/waves.frag").string();
     if (!shader_.load("", frag)) {
         // U8 F-1: surface to the user (app pushes a toast); keep bg-only fallback.
         load_error_ = "Fluid Waves shader failed to load - showing background only";

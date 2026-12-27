@@ -1,14 +1,25 @@
 #pragma once
 
+#include <filesystem>
 #include <string>
+
+#include "raylib.h"
 
 // Startup asset gate (T002; FR-013; spec edge case "missing fonts/shaders at
 // startup"): the app MUST NOT start in a broken visual state. main.cpp calls
 // check_required_assets() before any window exists; a missing file yields a
-// clear message and a non-zero exit. Paths are pinned to the source tree via
-// LUMA_ASSETS_DIR (set by CMake), so binaries run from any working directory.
+// clear message and a non-zero exit. Paths resolve at runtime against the
+// executable's directory (an assets/ folder next to luma.exe), so binaries
+// run from any machine and any working directory — no build-time path baked in.
 
 namespace luma::app::assets {
+
+// Assets ship next to the executable: an assets/ folder beside luma.exe.
+// GetApplicationDirectory() is the exe's own directory and works before any
+// window exists (main.cpp gates assets before InitWindow).
+inline std::filesystem::path root() {
+    return std::filesystem::path(GetApplicationDirectory()) / "assets";
+}
 
 // Bundled UI font — the ONLY font (T024: bundled font only, no default or
 // system font). License: SIL OFL 1.1, see assets/fonts/OFL.txt.
